@@ -52,7 +52,7 @@ public class Waiter extends Staff {
         try {
             if (customer == null || items == null || items.isEmpty()) throw new IllegalArgumentException("Invalid order data");
             Order newOrder = new Order(customer.getCustomerID(), table.getTableId());
-            for (Menu item : items) newOrder.addItem(item);
+            for (Menu item : items) newOrder.addItem(item, 1);
             newOrder.calculateTotal();
             takenOrders.add(newOrder);
             customer.placeOrder(newOrder);

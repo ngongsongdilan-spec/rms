@@ -37,14 +37,21 @@ public class MenuService {
             case "DESSERT" -> new Dessert(req.getName(), req.getPrice(), "", req.getCategory());
             default -> new Food(req.getName(), req.getPrice(), "", req.getCategory());
         };
-        item.setAvailable(req.getAvailable());
+        item.setAvailable(req.getAvailable() != null ? req.getAvailable() : true);
+        item.setImageUrl(req.getImageUrl());
+        item.setCuisine(req.getCuisine());
+        item.setPrePrepared(req.getPrePrepared() != null ? req.getPrePrepared() : false);
         return toResponse(menuRepo.save(item));
     }
 
     @Transactional
     public MenuItemResponse update(Long id, MenuItemRequest req) {
         Menu m = menuRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Menu", "id", id));
-        m.setName(req.getName()); m.setPrice(req.getPrice()); m.setAvailable(req.getAvailable());
+        m.setName(req.getName()); m.setPrice(req.getPrice());
+        m.setAvailable(req.getAvailable() != null ? req.getAvailable() : m.isAvailable());
+        m.setImageUrl(req.getImageUrl());
+        m.setCuisine(req.getCuisine());
+        m.setPrePrepared(req.getPrePrepared() != null ? req.getPrePrepared() : m.isPrePrepared());
         return toResponse(menuRepo.save(m));
     }
 
@@ -55,6 +62,8 @@ public class MenuService {
     }
 
     private MenuItemResponse toResponse(Menu m) {
-        return new MenuItemResponse(m.getId(), m.getMenuID(), m.getName(), m.getPrice(), m.getCategory(), m.isAvailable());
+        return new MenuItemResponse(m.getId(), m.getMenuID(), m.getName(), m.getPrice(),
+            m.getDescription(), m.getCategory(), m.isAvailable(),
+            m.getImageUrl(), m.getCuisine(), m.isPrePrepared());
     }
 }

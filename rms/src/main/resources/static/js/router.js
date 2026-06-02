@@ -31,21 +31,21 @@ const Router = {
     this.render();
   },
 
-  render() {
+  async render() {
     const route = this.routes[this.currentPage];
     if (!route) return;
 
     if (!route.auth) {
-      document.getElementById("app").innerHTML = Pages[route.page].render();
+      document.getElementById("app").innerHTML = await Pages[route.page].render();
       Pages[route.page].init();
     } else {
-      document.getElementById("app").innerHTML = Layouts.AppLayout.render(this.currentPage);
+      document.getElementById("app").innerHTML = await Layouts.AppLayout.render(this.currentPage);
       Layouts.AppLayout.init(this.currentPage);
 
       const pageContent = document.getElementById("page-content");
       const pageRenderer = Pages[route.page];
       if (pageRenderer) {
-        pageContent.innerHTML = pageRenderer.render();
+        pageContent.innerHTML = await pageRenderer.render();
         pageRenderer.init();
       }
     }

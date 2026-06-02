@@ -17,6 +17,9 @@ public abstract class Menu {
     private double price;
     private String description;
     private boolean available = true;
+    private String imageUrl;
+    private String cuisine;
+    private boolean prePrepared;
 
     public Menu() {}
 
@@ -42,6 +45,12 @@ public abstract class Menu {
     public void setDescription(String description) { this.description = description; }
     public boolean isAvailable() { return available; }
     public void setAvailable(boolean available) { this.available = available; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public String getCuisine() { return cuisine; }
+    public void setCuisine(String cuisine) { this.cuisine = cuisine; }
+    public boolean isPrePrepared() { return prePrepared; }
+    public void setPrePrepared(boolean prePrepared) { this.prePrepared = prePrepared; }
 
     public abstract String getCategory();
 

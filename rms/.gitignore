@@ -1,0 +1,44 @@
+# ── Maven ──
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ── Spring Boot ──
+*.jar
+*.war
+*.ear
+spring-shell.log
+
+# ── IDE ──
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+*.launch
+.vscode/
+*.code-workspace
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ──
+*.log
+logs/
+stderr.txt
+stdout.txt
+
+# ── Environment / Secrets ──
+.env
+.env.*
+!.env.example
+
+# ── H2 database files (if switched back) ──
+*.db
+*.mv.db
+*.trace.db

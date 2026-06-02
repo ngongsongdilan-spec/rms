@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.List;
 
 @Entity
-@Table(name = "managers")
 @DiscriminatorValue("MANAGER")
 public class Manager extends Staff {
 

@@ -7,27 +7,37 @@ const Layouts = {
 
       return `
         <div class="app-layout">
-          <aside class="sidebar">
+          <aside class="sidebar" id="app-sidebar">
             <div class="sidebar-brand">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM12 8v8m-4-4h8"/></svg>
               <h2>RMS</h2>
             </div>
             <nav class="sidebar-nav">${navItems}</nav>
             <div class="sidebar-footer">
+              <div class="nav-item" onclick="Currency.toggle(); Router.render();">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
+                ${Currency.symbol()} ${Currency.preference}
+              </div>
               <div class="nav-item" onclick="Auth.logout()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
                 Logout
               </div>
             </div>
           </aside>
+          <div class="sidebar-overlay" id="sidebar-overlay" onclick="Layouts.AppLayout.closeSidebar()"></div>
           <main class="main-content">
             <header class="topbar">
-              <div class="topbar-left"><h1 id="page-title">${this.getPageTitle(currentPage)}</h1></div>
+              <div class="topbar-left">
+                <button class="hamburger-btn" id="hamburger-btn" onclick="Layouts.AppLayout.toggleSidebar()" aria-label="Toggle menu">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                </button>
+                <h1 id="page-title">${this.getPageTitle(currentPage)}</h1>
+              </div>
               <div class="topbar-right">
-                <span class="badge badge-${user.role.toLowerCase()}">${user.role}</span>
+                <span class="badge badge-${user.role.toLowerCase()} role-badge-mobile">${user.role}</span>
                 <div class="user-info">
                   <div class="user-avatar">${initials}</div>
-                  <span>${user.name}</span>
+                  <span class="user-name-label">${user.name}</span>
                 </div>
               </div>
             </header>
@@ -78,6 +88,20 @@ const Layouts = {
 
     init(currentPage) {
       document.getElementById("page-title").textContent = this.getPageTitle(currentPage);
+    },
+
+    toggleSidebar() {
+      const sidebar = document.getElementById("app-sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      if (sidebar) sidebar.classList.toggle("open");
+      if (overlay) overlay.classList.toggle("active");
+    },
+
+    closeSidebar() {
+      const sidebar = document.getElementById("app-sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      if (sidebar) sidebar.classList.remove("open");
+      if (overlay) overlay.classList.remove("active");
     }
   }
 };

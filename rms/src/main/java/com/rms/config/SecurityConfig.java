@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -41,7 +42,11 @@ public class SecurityConfig {
                 .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/api/menu").permitAll()
                 .requestMatchers("/api/menu/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/orders/my").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.POST, "/api/orders").hasAnyRole("ADMIN", "WAITER", "CUSTOMER")
                 .requestMatchers("/api/orders/**").hasAnyRole("ADMIN", "WAITER", "CHEF", "CASHIER")
+                .requestMatchers("/api/reservations/my").hasRole("CUSTOMER")
+                .requestMatchers("/api/reservations/**").hasAnyRole("ADMIN", "CUSTOMER")
                 .requestMatchers("/api/payments/**").hasAnyRole("ADMIN", "CASHIER")
                 .requestMatchers("/api/users/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
