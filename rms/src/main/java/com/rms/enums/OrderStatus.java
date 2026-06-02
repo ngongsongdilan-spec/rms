@@ -1,0 +1,8 @@
+package com.rms.enums;
+
+public enum OrderStatus {
+    PENDING,
+    PREPARING,
+    SERVED,
+    PAID
+}
