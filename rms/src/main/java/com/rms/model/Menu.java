@@ -17,6 +17,7 @@ public abstract class Menu {
     private double price;
     private String description;
     private boolean available = true;
+    @Column(length = 1000)
     private String imageUrl;
     private String cuisine;
     private boolean prePrepared;
